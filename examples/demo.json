@@ -1,0 +1,231 @@
+{
+  "entities": [
+    {
+      "id": "onboarding",
+      "kind": "journey",
+      "name": "Welcome onboarding",
+      "description": "Welcome onboarding",
+      "source": "synthetic-demo:metadata:onboarding"
+    },
+    {
+      "id": "cart-recovery",
+      "kind": "journey",
+      "name": "Abandoned cart recovery",
+      "description": "Abandoned cart recovery",
+      "source": "synthetic-demo:metadata:cart-recovery"
+    },
+    {
+      "id": "loyalty",
+      "kind": "journey",
+      "name": "Loyalty retention",
+      "description": "Loyalty retention",
+      "source": "synthetic-demo:metadata:loyalty"
+    },
+    {
+      "id": "vip",
+      "kind": "audience",
+      "name": "High value customers",
+      "description": "High value customers",
+      "source": "synthetic-demo:metadata:vip"
+    },
+    {
+      "id": "cart-event",
+      "kind": "event",
+      "name": "Commerce cart abandoned",
+      "description": "Commerce cart abandoned",
+      "source": "synthetic-demo:metadata:cart-event"
+    },
+    {
+      "id": "signup",
+      "kind": "event",
+      "name": "AEP signup event",
+      "description": "AEP signup event",
+      "source": "synthetic-demo:metadata:signup"
+    },
+    {
+      "id": "email",
+      "kind": "channel",
+      "name": "Email channel",
+      "description": "Email channel",
+      "source": "synthetic-demo:metadata:email"
+    },
+    {
+      "id": "push",
+      "kind": "channel",
+      "name": "Mobile push",
+      "description": "Mobile push",
+      "source": "synthetic-demo:metadata:push"
+    },
+    {
+      "id": "email-service",
+      "kind": "service",
+      "name": "Email delivery service",
+      "description": "Email delivery service",
+      "source": "synthetic-demo:metadata:email-service"
+    },
+    {
+      "id": "crm",
+      "kind": "service",
+      "name": "CRM profile synchronization",
+      "description": "CRM profile synchronization",
+      "source": "synthetic-demo:metadata:crm"
+    },
+    {
+      "id": "consent",
+      "kind": "consent",
+      "name": "Marketing consent",
+      "description": "Marketing consent",
+      "source": "synthetic-demo:metadata:consent"
+    },
+    {
+      "id": "profile",
+      "kind": "dataset",
+      "name": "AEP unified profile",
+      "description": "AEP unified profile",
+      "source": "synthetic-demo:metadata:profile"
+    },
+    {
+      "id": "ajo",
+      "kind": "platform",
+      "name": "Adobe Journey Optimizer",
+      "description": "Adobe Journey Optimizer",
+      "source": "synthetic-demo:metadata:ajo"
+    },
+    {
+      "id": "commerce",
+      "kind": "platform",
+      "name": "Commerce platform",
+      "description": "Commerce platform",
+      "source": "synthetic-demo:metadata:commerce"
+    },
+    {
+      "id": "send-email",
+      "kind": "action",
+      "name": "Send personalized email",
+      "description": "Send personalized email",
+      "source": "synthetic-demo:metadata:send-email"
+    }
+  ],
+  "edges": [
+    {
+      "source": "onboarding",
+      "target": "signup",
+      "relation": "TRIGGERED_BY",
+      "provenance": "synthetic-demo:dependency:0"
+    },
+    {
+      "source": "onboarding",
+      "target": "vip",
+      "relation": "TARGETS",
+      "provenance": "synthetic-demo:dependency:1"
+    },
+    {
+      "source": "onboarding",
+      "target": "email",
+      "relation": "USES",
+      "provenance": "synthetic-demo:dependency:2"
+    },
+    {
+      "source": "onboarding",
+      "target": "consent",
+      "relation": "REQUIRES",
+      "provenance": "synthetic-demo:dependency:3"
+    },
+    {
+      "source": "onboarding",
+      "target": "ajo",
+      "relation": "RUNS_ON",
+      "provenance": "synthetic-demo:dependency:4"
+    },
+    {
+      "source": "onboarding",
+      "target": "profile",
+      "relation": "DEPENDS_ON",
+      "provenance": "synthetic-demo:dependency:5"
+    },
+    {
+      "source": "onboarding",
+      "target": "send-email",
+      "relation": "USES",
+      "provenance": "synthetic-demo:dependency:6"
+    },
+    {
+      "source": "send-email",
+      "target": "email-service",
+      "relation": "DEPENDS_ON",
+      "provenance": "synthetic-demo:dependency:7"
+    },
+    {
+      "source": "cart-recovery",
+      "target": "cart-event",
+      "relation": "TRIGGERED_BY",
+      "provenance": "synthetic-demo:dependency:8"
+    },
+    {
+      "source": "cart-recovery",
+      "target": "email",
+      "relation": "USES",
+      "provenance": "synthetic-demo:dependency:9"
+    },
+    {
+      "source": "cart-recovery",
+      "target": "vip",
+      "relation": "TARGETS",
+      "provenance": "synthetic-demo:dependency:10"
+    },
+    {
+      "source": "cart-recovery",
+      "target": "ajo",
+      "relation": "RUNS_ON",
+      "provenance": "synthetic-demo:dependency:11"
+    },
+    {
+      "source": "cart-recovery",
+      "target": "send-email",
+      "relation": "USES",
+      "provenance": "synthetic-demo:dependency:12"
+    },
+    {
+      "source": "cart-event",
+      "target": "commerce",
+      "relation": "RUNS_ON",
+      "provenance": "synthetic-demo:dependency:13"
+    },
+    {
+      "source": "loyalty",
+      "target": "vip",
+      "relation": "TARGETS",
+      "provenance": "synthetic-demo:dependency:14"
+    },
+    {
+      "source": "loyalty",
+      "target": "push",
+      "relation": "USES",
+      "provenance": "synthetic-demo:dependency:15"
+    },
+    {
+      "source": "loyalty",
+      "target": "consent",
+      "relation": "REQUIRES",
+      "provenance": "synthetic-demo:dependency:16"
+    },
+    {
+      "source": "loyalty",
+      "target": "profile",
+      "relation": "DEPENDS_ON",
+      "provenance": "synthetic-demo:dependency:17"
+    },
+    {
+      "source": "email",
+      "target": "email-service",
+      "relation": "DEPENDS_ON",
+      "provenance": "synthetic-demo:dependency:18"
+    },
+    {
+      "source": "profile",
+      "target": "crm",
+      "relation": "DEPENDS_ON",
+      "provenance": "synthetic-demo:dependency:19"
+    }
+  ]
+}

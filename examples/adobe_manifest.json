@@ -1,0 +1,231 @@
+{
+  "objects": [
+    {
+      "id": "onboarding",
+      "type": "journey",
+      "name": "Welcome onboarding",
+      "description": "Welcome onboarding",
+      "source": "synthetic-demo:metadata:onboarding"
+    },
+    {
+      "id": "cart-recovery",
+      "type": "journey",
+      "name": "Abandoned cart recovery",
+      "description": "Abandoned cart recovery",
+      "source": "synthetic-demo:metadata:cart-recovery"
+    },
+    {
+      "id": "loyalty",
+      "type": "journey",
+      "name": "Loyalty retention",
+      "description": "Loyalty retention",
+      "source": "synthetic-demo:metadata:loyalty"
+    },
+    {
+      "id": "vip",
+      "type": "audience",
+      "name": "High value customers",
+      "description": "High value customers",
+      "source": "synthetic-demo:metadata:vip"
+    },
+    {
+      "id": "cart-event",
+      "type": "event",
+      "name": "Commerce cart abandoned",
+      "description": "Commerce cart abandoned",
+      "source": "synthetic-demo:metadata:cart-event"
+    },
+    {
+      "id": "signup",
+      "type": "event",
+      "name": "AEP signup event",
+      "description": "AEP signup event",
+      "source": "synthetic-demo:metadata:signup"
+    },
+    {
+      "id": "email",
+      "type": "channel",
+      "name": "Email channel",
+      "description": "Email channel",
+      "source": "synthetic-demo:metadata:email"
+    },
+    {
+      "id": "push",
+      "type": "channel",
+      "name": "Mobile push",
+      "description": "Mobile push",
+      "source": "synthetic-demo:metadata:push"
+    },
+    {
+      "id": "email-service",
+      "type": "service",
+      "name": "Email delivery service",
+      "description": "Email delivery service",
+      "source": "synthetic-demo:metadata:email-service"
+    },
+    {
+      "id": "crm",
+      "type": "service",
+      "name": "CRM profile synchronization",
+      "description": "CRM profile synchronization",
+      "source": "synthetic-demo:metadata:crm"
+    },
+    {
+      "id": "consent",
+      "type": "consent",
+      "name": "Marketing consent",
+      "description": "Marketing consent",
+      "source": "synthetic-demo:metadata:consent"
+    },
+    {
+      "id": "profile",
+      "type": "dataset",
+      "name": "AEP unified profile",
+      "description": "AEP unified profile",
+      "source": "synthetic-demo:metadata:profile"
+    },
+    {
+      "id": "ajo",
+      "type": "platform",
+      "name": "Adobe Journey Optimizer",
+      "description": "Adobe Journey Optimizer",
+      "source": "synthetic-demo:metadata:ajo"
+    },
+    {
+      "id": "commerce",
+      "type": "platform",
+      "name": "Commerce platform",
+      "description": "Commerce platform",
+      "source": "synthetic-demo:metadata:commerce"
+    },
+    {
+      "id": "send-email",
+      "type": "action",
+      "name": "Send personalized email",
+      "description": "Send personalized email",
+      "source": "synthetic-demo:metadata:send-email"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "onboarding",
+      "to": "signup",
+      "relationship": "TRIGGERED_BY",
+      "source": "synthetic-demo:dependency:0"
+    },
+    {
+      "from": "onboarding",
+      "to": "vip",
+      "relationship": "TARGETS",
+      "source": "synthetic-demo:dependency:1"
+    },
+    {
+      "from": "onboarding",
+      "to": "email",
+      "relationship": "USES",
+      "source": "synthetic-demo:dependency:2"
+    },
+    {
+      "from": "onboarding",
+      "to": "consent",
+      "relationship": "REQUIRES",
+      "source": "synthetic-demo:dependency:3"
+    },
+    {
+      "from": "onboarding",
+      "to": "ajo",
+      "relationship": "RUNS_ON",
+      "source": "synthetic-demo:dependency:4"
+    },
+    {
+      "from": "onboarding",
+      "to": "profile",
+      "relationship": "DEPENDS_ON",
+      "source": "synthetic-demo:dependency:5"
+    },
+    {
+      "from": "onboarding",
+      "to": "send-email",
+      "relationship": "USES",
+      "source": "synthetic-demo:dependency:6"
+    },
+    {
+      "from": "send-email",
+      "to": "email-service",
+      "relationship": "DEPENDS_ON",
+      "source": "synthetic-demo:dependency:7"
+    },
+    {
+      "from": "cart-recovery",
+      "to": "cart-event",
+      "relationship": "TRIGGERED_BY",
+      "source": "synthetic-demo:dependency:8"
+    },
+    {
+      "from": "cart-recovery",
+      "to": "email",
+      "relationship": "USES",
+      "source": "synthetic-demo:dependency:9"
+    },
+    {
+      "from": "cart-recovery",
+      "to": "vip",
+      "relationship": "TARGETS",
+      "source": "synthetic-demo:dependency:10"
+    },
+    {
+      "from": "cart-recovery",
+      "to": "ajo",
+      "relationship": "RUNS_ON",
+      "source": "synthetic-demo:dependency:11"
+    },
+    {
+      "from": "cart-recovery",
+      "to": "send-email",
+      "relationship": "USES",
+      "source": "synthetic-demo:dependency:12"
+    },
+    {
+      "from": "cart-event",
+      "to": "commerce",
+      "relationship": "RUNS_ON",
+      "source": "synthetic-demo:dependency:13"
+    },
+    {
+      "from": "loyalty",
+      "to": "vip",
+      "relationship": "TARGETS",
+      "source": "synthetic-demo:dependency:14"
+    },
+    {
+      "from": "loyalty",
+      "to": "push",
+      "relationship": "USES",
+      "source": "synthetic-demo:dependency:15"
+    },
+    {
+      "from": "loyalty",
+      "to": "consent",
+      "relationship": "REQUIRES",
+      "source": "synthetic-demo:dependency:16"
+    },
+    {
+      "from": "loyalty",
+      "to": "profile",
+      "relationship": "DEPENDS_ON",
+      "source": "synthetic-demo:dependency:17"
+    },
+    {
+      "from": "email",
+      "to": "email-service",
+      "relationship": "DEPENDS_ON",
+      "source": "synthetic-demo:dependency:18"
+    },
+    {
+      "from": "profile",
+      "to": "crm",
+      "relationship": "DEPENDS_ON",
+      "source": "synthetic-demo:dependency:19"
+    }
+  ]
+}
