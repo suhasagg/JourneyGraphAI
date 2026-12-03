@@ -327,3 +327,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Measure path recall, evidence validity and isolation; no cross-channel causal attribution benchmark is claimed.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Meta click-to-message and commerce journey dependency intelligence.** Reuse tenant inventory, typed graph storage, reverse traversal, specialist fan-in and citation validation. Map authorized ad, referral, conversation and conversion metadata; no user-level cross-platform attribution.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Click-to-message journey graph
+
+![JourneyGraphAI: Click-to-message journey graph](docs/graphics/meta-facebook/01-click-to-message-journey-graph.svg)
+
+**Concept and step-by-step workflow:** Map permitted referral metadata to a business conversation definition and possible commerce path. Preserve unknown referral and source scope.
+
+**Diagram reading guide:** Ad set → Ad creative; Ad creative → Referral context; Referral context → Business conversation; Business conversation → Catalog inquiry; Business conversation → Conversion goal. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend typed inventory with Meta ad and channel reference entities; do not infer an identity from impressions.
+
+**Expected outputs, failure handling and validation:** Metadata path is not deterministic attribution; reject cross-tenant links.
+
+### 02. Channel touchpoint sequence
+
+![JourneyGraphAI: Channel touchpoint sequence](docs/graphics/meta-facebook/02-channel-touchpoint-sequence.svg)
+
+**Concept and step-by-step workflow:** Represent a possible business journey through declared touchpoint types and event definitions. Track report times separately from business event times.
+
+**Diagram reading guide:** Facebook or Instagram ad → Message entry → Product question → Human or agent reply → Aggregate outcome. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse journey/event/channel schema; add proposed WhatsApp/Messenger/Instagram labels and explicit mappings.
+
+**Expected outputs, failure handling and validation:** Unknown event remains unknown; no actual person-level path is implied.
+
+### 03. Reverse webhook dependency
+
+![JourneyGraphAI: Reverse webhook dependency](docs/graphics/meta-facebook/03-reverse-webhook-dependency.svg)
+
+**Concept and step-by-step workflow:** Traverse reverse dependencies from advertiser-side messaging component to affected journey definitions and reporting paths.
+
+**Diagram reading guide:** Webhook endpoint → Message ingress; Message ingress → Lead journey; Message ingress → Commerce journey; Message ingress → Support journey; Lead journey → Reporting service. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse reverse reachability simulation; import reviewed webhook and queue inventory as service edges.
+
+**Expected outputs, failure handling and validation:** Deduplicate affected definitions; no numerical conversion loss estimate.
+
+### 04. Journey specialist synchronization
+
+![JourneyGraphAI: Journey specialist synchronization](docs/graphics/meta-facebook/04-journey-specialist-synchronization.svg)
+
+**Concept and step-by-step workflow:** Run relevant documented specialists on one snapshot; join their outputs, validate citations and retry boundedly on failure.
+
+**Diagram reading guide:** Pinned inventory → Path reasoning; Pinned inventory → Shared definition analysis; Pinned inventory → Policy completeness; Path reasoning → Evidence validator; Shared definition analysis → Evidence validator; Policy completeness → Evidence validator. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse native fan-out/fan-in and bounded traversal; expand source-qualified channel vocabulary.
+
+**Expected outputs, failure handling and validation:** Test missing branch and stale revision; abstain if required evidence fails.
+
+### 05. Referral and outcome mapping
+
+![JourneyGraphAI: Referral and outcome mapping](docs/graphics/meta-facebook/05-referral-and-outcome-mapping.svg)
+
+**Concept and step-by-step workflow:** Validate referral IDs when provided, map to reviewed business campaign/event definitions, then stage typed edges with source provenance.
+
+**Diagram reading guide:** Allowed referral metadata → Business event definition → Explicit mapping → Graph import → Aggregate review. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Add proposed read-only Meta metadata adapter and import contract alongside Adobe integration.
+
+**Expected outputs, failure handling and validation:** Missing referral never becomes guessed attribution; incompatible IDs reject.
+
+### 06. Channel permission completeness
+
+![JourneyGraphAI: Channel permission completeness](docs/graphics/meta-facebook/06-channel-permission-completeness.svg)
+
+**Concept and step-by-step workflow:** Inspect documented policy metadata for each journey definition and flag missing references before any future execution.
+
+**Diagram reading guide:** Independent dimensions: Business ownership; Purpose metadata; Opt-in evidence; Retention scope; Template policy reference; Unknown fields. No measured values are implied.
+
+**How to adapt the current repository:** Reuse consent completeness specialist; add messaging-policy metadata fields.
+
+**Expected outputs, failure handling and validation:** Absence is a review finding, not definitive violation; no message is sent.
+
+### 07. Shared catalog journey graph
+
+![JourneyGraphAI: Shared catalog journey graph](docs/graphics/meta-facebook/07-shared-catalog-journey-graph.svg)
+
+**Concept and step-by-step workflow:** Identify journeys referencing same catalog definition and product metadata; report shared dependencies without shared-person inference.
+
+**Diagram reading guide:** Catalog definition → Instagram inquiry; Catalog definition → Messenger inquiry; Catalog definition → WhatsApp inquiry; Catalog definition → Product reference; Product reference → Evidence record. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend graph entity vocabulary with merchant catalog references; reuse shared-reference analysis.
+
+**Expected outputs, failure handling and validation:** Test same-name catalog IDs and missing evidence; shared definition not overlap.
+
+### 08. Journey validation plan
+
+![JourneyGraphAI: Journey validation plan](docs/graphics/meta-facebook/08-journey-validation-plan.svg)
+
+**Concept and step-by-step workflow:** Create synthetic message-entry and conversion-definition fixtures, compare known paths and denial cases.
+
+**Diagram reading guide:** Independent dimensions: Referral mapping; Reverse reachability; Typed edge validation; Missing policy; Citation replay; Isolation. No measured values are implied.
+
+**How to adapt the current repository:** Extend existing tests with mock Meta metadata; validate snapshot parity across storage modes.
+
+**Expected outputs, failure handling and validation:** No measured attribution, live integration or campaign activation claim.
+
+Official references: [Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [Meta developer docs](https://developers.facebook.com/docs/).
