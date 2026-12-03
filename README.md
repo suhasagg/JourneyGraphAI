@@ -176,3 +176,9 @@ examples/          Synthetic graph and normalized Adobe-style manifest
 ## Scope and production readiness
 
 This is a production-oriented reference implementation, not a certified enterprise deployment. A real Adobe tenant is not included; the adapter expects an explicitly mapped manifest, not arbitrary raw AJO exports. No live journey mutations, customer PII ingestion, conversion prediction, live event ingestion, native graph-database vector index, or durable agent checkpoints are implemented. The native LangGraph and Neo4j integrations require dependency installation and integration verification. The checked local test suite uses SQLite and the explicit serial workflow; CI installs full dependencies and exercises the native workflow. For large graphs, replace snapshot traversal with indexed, tenant-scoped query-time graph retrieval and persistent embeddings; avoid embedding entire inventories per query. See `docs/PRODUCTION.md` for launch gates.
+
+## Google Ads applicability — proposed reference design
+
+![Google Ads journey intelligence: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+
+Trace aggregate journey dependencies; paths alone do not establish attribution or causality. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
