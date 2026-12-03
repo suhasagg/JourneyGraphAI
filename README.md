@@ -181,6 +181,12 @@ This is a production-oriented reference implementation, not a certified enterpri
 
 Journey dependency reasoning. The existing graph stores tenant-scoped journey, event, service, channel and consent metadata; it does not implement causal attribution. These ten diagrams describe independent conceptual proposals, not live Google integration, production deployment, measured results or affiliation.
 
+### Adaptation strategy for the current repository
+
+Reuse the tenant-scoped typed inventory, Neo4j/SQLite snapshot layer, bounded Python traversal, four specialist analyses and evidence validator. Add Google Ads resource metadata and GA4 aggregate event definitions with explicit mappings; no user-level attribution or live activation.
+
+Google integration references: [Google Ads reporting](https://developers.google.com/google-ads/api/docs/reporting/uireports) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1) · [Merchant API](https://developers.google.com/merchant/api/guides/products/overview). These are proposed adapter contracts; live data access and field compatibility must be validated separately.
+
 ### 01. Cross-channel dependency graph
 
 ![JourneyGraphAI: Cross-channel dependency graph](docs/graphics/google-ads/01-system-architecture.svg)
@@ -188,6 +194,12 @@ Journey dependency reasoning. The existing graph stores tenant-scoped journey, e
 **Concept and architecture.** Model shared journey metadata and dependencies, not cross-device user identity.
 
 **How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Journey; Search campaign; YouTube touchpoint; Conversion goal; Email service; Consent policy.
+
+**Step-by-step workflow:** Import journey, campaign, channel, event and conversion goal definitions; connect through validated typed edges and source references. Resolve a natural-language query to a bounded seed set.
+
+**How to adapt the current repository:** Extend inventory schema with Ads campaign/channel identifiers and GA4 event definitions, preserving the same storage-independent traversal logic.
+
+**Outputs, failure handling and validation:** Reject incompatible endpoints and cross-tenant references; return metadata paths rather than individual customer journeys.
 
 ### 02. Reverse blast-radius traversal
 
@@ -197,6 +209,12 @@ Journey dependency reasoning. The existing graph stores tenant-scoped journey, e
 
 **How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Failed event service; Journey A; Journey B; Shared dataset; Conversion action; Affected channel.
 
+**Step-by-step workflow:** Given a failed event service, find direct dependents, traverse reverse dependency edges, deduplicate impacted journey definitions and report path evidence.
+
+**How to adapt the current repository:** Reuse existing reverse-reachability failure simulation; add advertiser-side event collector and conversion action dependencies from reviewed inventory.
+
+**Outputs, failure handling and validation:** Test diamonds, cycles, depth truncation and unknown services; no numerical revenue or conversion loss is implied.
+
 ### 03. Journey specialist fan-out
 
 ![JourneyGraphAI: Journey specialist fan-out](docs/graphics/google-ads/03-agent-workflow.svg)
@@ -204,6 +222,12 @@ Journey dependency reasoning. The existing graph stores tenant-scoped journey, e
 **Concept and architecture.** Specialists analyze independent evidence; the evaluator checks cited IDs and can retry once.
 
 **How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Pinned graph; Path analysis; Shared audience analysis; Consent analysis; Evidence validation.
+
+**Step-by-step workflow:** Pin snapshot, dispatch path, audience and consent/dependency analyses in distinct state keys; wait for required specialist outputs, validate evidence IDs and retry once if necessary.
+
+**How to adapt the current repository:** Reuse native LangGraph four-specialist fan-out/fan-in; extend only the typed metadata input and specialist labels as appropriate.
+
+**Outputs, failure handling and validation:** Test late branch, missing evidence and retry exhaustion; abstain after repeated validation failure.
 
 ### 04. Touchpoint dependency sequence
 
@@ -213,6 +237,12 @@ Journey dependency reasoning. The existing graph stores tenant-scoped journey, e
 
 **How to read it.** Read from left to right; preserve evidence and state across stages. Components: Ad click metadata; Landing event; Journey action; Conversion event; Aggregate report.
 
+**Step-by-step workflow:** Trace proposed dependencies from ad touchpoint metadata to landing event, journey action and conversion goal, then aggregate reporting. Preserve event-time and report-time semantics.
+
+**How to adapt the current repository:** Extend graph entity types with event definitions and account-scoped source IDs; map through explicit configuration rather than user matching.
+
+**Outputs, failure handling and validation:** Check ordering assumptions and missing edges; diagram describes a possible path, not observed individual journeys.
+
 ### 05. Consent completeness matrix
 
 ![JourneyGraphAI: Consent completeness matrix](docs/graphics/google-ads/05-governance.svg)
@@ -220,6 +250,12 @@ Journey dependency reasoning. The existing graph stores tenant-scoped journey, e
 **Concept and architecture.** Missing policy metadata is a finding, not automatically a compliance violation.
 
 **How to read it.** Compare the individual criteria; cells are not numerical measurements. Components: Declared purpose; Policy reference; Channel permission; Dataset retention; Missing metadata; Review required.
+
+**Step-by-step workflow:** For each journey inspect declared purpose, channel permission references, dataset retention and policy metadata; flag missing documentation for reviewer.
+
+**How to adapt the current repository:** Reuse existing consent metadata findings; add Google-specific purpose fields only where authorized source provides them.
+
+**Outputs, failure handling and validation:** Distinguish absent metadata from policy breach; test missing, contradictory and outdated policy records.
 
 ### 06. GA4 and Ads metadata mapping
 
@@ -229,6 +265,12 @@ Journey dependency reasoning. The existing graph stores tenant-scoped journey, e
 
 **How to read it.** The upper row contains sources; the lower row represents mapping and analysis. Components: Google Ads campaign IDs; GA4 aggregate events; Approved CRM metadata; Explicit key mapping; Typed journey edges; Read-only analysis.
 
+**Step-by-step workflow:** Fetch supported Ads metadata and GA4 aggregate event reports; normalize account/property identifiers and campaign mapping, import only reviewed typed definitions.
+
+**How to adapt the current repository:** Add read-only Google adapters alongside existing Adobe integration boundary; stage and validate before snapshot replacement.
+
+**Outputs, failure handling and validation:** Test unsupported resource fields, missing mappings and differing reporting granularity; never join raw identities.
+
 ### 07. Path evidence reconstruction
 
 ![JourneyGraphAI: Path evidence reconstruction](docs/graphics/google-ads/07-use-case.svg)
@@ -236,6 +278,12 @@ Journey dependency reasoning. The existing graph stores tenant-scoped journey, e
 **Concept and architecture.** Preserve typed paths and source references; the model cannot invent attribution.
 
 **How to read it.** Read from left to right; preserve evidence and state across stages. Components: Question; Entity resolution; Bounded graph walk; Source references; Grounded answer.
+
+**Step-by-step workflow:** Resolve query terms via lexical/optional semantic ranking, expand bounded neighborhoods, collect edge paths and source references, validate result-local citation IDs.
+
+**How to adapt the current repository:** Reuse existing lexical/embedding retrieval and source path reconstruction; extend source metadata with report date and resource identifier.
+
+**Outputs, failure handling and validation:** Evaluate path precision and citation validity; optional model narrative cannot invent attribution or missing dependencies.
 
 ### 08. Shared segment semantics
 
@@ -245,6 +293,12 @@ Journey dependency reasoning. The existing graph stores tenant-scoped journey, e
 
 **How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Shared segment definition; Journey A reference; Journey B reference; No membership claim.
 
+**Step-by-step workflow:** Find shared segment definition references used by two journeys and inspect their source IDs and version. Report shared definitions only, not actual overlap.
+
+**How to adapt the current repository:** Reuse existing shared-audience specialist; add explicit distinction between audience resource reference and membership evidence.
+
+**Outputs, failure handling and validation:** Test equivalent names with different IDs, changed definitions and missing membership data; suppress overlap claims.
+
 ### 09. Journey failure scenario
 
 ![JourneyGraphAI: Journey failure scenario](docs/graphics/google-ads/09-domain-controls.svg)
@@ -253,6 +307,12 @@ Journey dependency reasoning. The existing graph stores tenant-scoped journey, e
 
 **How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Broken landing event; Paid search journey; PMax journey; Event dependency; Conversion goal.
 
+**Step-by-step workflow:** Introduce a synthetic broken landing event in the dependency inventory; run reverse traversal to identify paid-search and PMax journey definitions with shared dependency.
+
+**How to adapt the current repository:** Reuse existing read-only simulation and interactive graph preview; map advertiser-controlled landing or tag service explicitly.
+
+**Outputs, failure handling and validation:** Report affected definitions and unknown business impact; test alternative paths and unobserved dependencies.
+
 ### 10. Dependency validation plan
 
 ![JourneyGraphAI: Dependency validation plan](docs/graphics/google-ads/10-domain-validation.svg)
@@ -260,3 +320,10 @@ Journey dependency reasoning. The existing graph stores tenant-scoped journey, e
 **Concept and architecture.** Evaluate graph traversal and provenance; no causal or attribution benchmark is claimed.
 
 **How to read it.** Read from left to right; preserve evidence and state across stages. Components: Typed edge fixture; Reverse reachability; Missing consent; Tenant isolation; Evidence replay.
+
+**Step-by-step workflow:** Construct typed fixtures with known forward/reverse paths, shared definitions, missing consent and unauthorized tenant edges; replay both storage modes where supported.
+
+**How to adapt the current repository:** Extend current tests with mock Google metadata and report mapping cases; validate adapter contracts before connecting live sources.
+
+**Outputs, failure handling and validation:** Measure path recall, evidence validity and isolation; no cross-channel causal attribution benchmark is claimed.
+
