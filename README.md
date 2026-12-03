@@ -510,3 +510,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No measured attribution or actual Dynamics integration claimed.
 
 References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Streaming discovery and playback dependency reasoning.** Reuse tenant-scoped typed inventory, bounded traversal, reverse reachability, specialist fan-in and evidence validator. Model journey definitions, not private viewing histories.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Discovery-to-play definition graph
+
+![JourneyGraphAI: Discovery-to-play definition graph](docs/graphics/netflix/01-discovery-to-play-definition-graph.svg)
+
+**Concept and step-by-step architecture:** Represent declared touchpoint and event semantics, link explicit dependencies and preserve source revisions. A path describes a possible experience, not a particular member's journey.
+
+**Diagram reading guide:** Homepage row definition → Title detail definition; Title detail definition → Play request definition; Play request definition → Session start; Session start → QoE outcome definition. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend typed inventory with fictional content, UI canvas and playback event definitions; use explicit mappings and keep source types separate.
+
+**Expected outputs, failure handling and validation:** Reject unsupported links and cross-tenant IDs; no deterministic member attribution.
+
+### 02. Shared discovery surface dependencies
+
+![JourneyGraphAI: Shared discovery surface dependencies](docs/graphics/netflix/02-shared-discovery-surface-dependencies.svg)
+
+**Concept and step-by-step architecture:** Find touchpoints sharing a title catalog definition, deduplicate affected definitions after catalog change, cite paths from pinned revision.
+
+**Diagram reading guide:** Shared catalog definition → Homepage row; Shared catalog definition → Search results; Shared catalog definition → Title detail; Homepage row → Affected definitions; Search results → Affected definitions; Title detail → Affected definitions. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse shared-reference specialist and graph traversal; add title version and display canvas nodes.
+
+**Expected outputs, failure handling and validation:** Shared definition is not audience intersection; test duplicate and missing references.
+
+### 03. Reverse playback event dependency
+
+![JourneyGraphAI: Reverse playback event dependency](docs/graphics/netflix/03-reverse-playback-event-dependency.svg)
+
+**Concept and step-by-step architecture:** Given a hypothetical degraded event source, reverse-traverse explicit reporting dependencies and identify affected metric definitions. Distinguish instrumentation failure from experience failure.
+
+**Diagram reading guide:** Playback event source → Startup metric definition; Startup metric definition → Quality report; Startup metric definition → Experiment metric; Quality report → Affected definitions; Experiment metric → Affected definitions. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse reverse reachability; import reviewed event-source and metric inventory from synthetic data only.
+
+**Expected outputs, failure handling and validation:** No observed outage or estimated revenue loss; missing edges remain unknown.
+
+### 04. Journey specialist synchronization
+
+![JourneyGraphAI: Journey specialist synchronization](docs/graphics/netflix/04-journey-specialist-synchronization.svg)
+
+**Concept and step-by-step architecture:** Run required specialists on same snapshot, join typed results and validate citations before synthesis; report absent policy metadata as review finding.
+
+**Diagram reading guide:** Pinned journey inventory → Path analysis; Pinned journey inventory → Shared definition analysis; Pinned journey inventory → Consent completeness; Path analysis → Evidence evaluator; Shared definition analysis → Evidence evaluator; Consent completeness → Evidence evaluator. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse four-specialist native workflow and bounded retry; map fictional streaming event/channel vocabulary into typed contracts.
+
+**Expected outputs, failure handling and validation:** Slow or missing required branch yields partial or inconclusive response.
+
+### 05. Metric taxonomy mapping
+
+![JourneyGraphAI: Metric taxonomy mapping](docs/graphics/netflix/05-metric-taxonomy-mapping.svg)
+
+**Concept and step-by-step architecture:** Map events only by reviewed stable IDs, unit and semantics; preserve distinct discovery, playback and measurement definitions.
+
+**Diagram reading guide:** Discovery event schema → Explicit mapping; Playback event schema → Explicit mapping; Explicit mapping → Versioned definitions; Versioned definitions → Graph import. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend import validator with event version, metric denominator and source namespace; no private Netflix API required.
+
+**Expected outputs, failure handling and validation:** Reject incompatible grain and same-name different semantics.
+
+### 06. Discovery journey evaluation
+
+![JourneyGraphAI: Discovery journey evaluation](docs/graphics/netflix/06-discovery-journey-evaluation.svg)
+
+**Concept and step-by-step architecture:** Test synthetic graph with known reachable sets and missing metadata; verify path IDs, tenant isolation and evaluator abstention independently.
+
+**Diagram reading guide:** Fictional definitions → Known forward paths; Fictional definitions → Known reverse paths; Fictional definitions → Scope and policy test; Known forward paths → Cited result; Known reverse paths → Cited result; Scope and policy test → Cited result. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend existing test suite across native/local graph modes; add illustrative title and playback dependencies.
+
+**Expected outputs, failure handling and validation:** No Netflix usage data or measured attribution.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/genpage-towards-end-to-end-generative-homepage-construction-at-netflix-77146fba8a08). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
