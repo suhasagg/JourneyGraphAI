@@ -57,36 +57,7 @@ python -m journeygraph.cli normalize examples/adobe_manifest.json /tmp/normalize
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    A["Adobe Experience Platform / CDP"] --> B["Ingestion and normalization"]
-    J["Adobe Journey Optimizer"] --> B
-    C["CRM / Commerce"] --> B
-    B --> G["Journey knowledge graph<br/>Neo4j / SQLite"]
-    G --> R["Hybrid GraphRAG<br/>Lexical / optional embeddings / multi-hop traversal"]
-    Q["Natural-language question"] --> R
-    R --> H["LangGraph supervisor"]
-    H --> D["Dependency agent"]
-    H --> I["Impact agent"]
-    H --> P["Consent agent"]
-    H --> O["Optimization agent"]
-    D --> S["Fan-in / evidence synthesis"]
-    I --> S
-    P --> S
-    O --> S
-    S --> V{"Evidence validator"}
-    V -->|Valid| X["Grounded answer / REST API / dashboard"]
-    V -->|Retry once| R
-    V -->|Still insufficient| N["Abstain"]
-    classDef source fill:#e2e8f0,stroke:#64748b,color:#172033
-    classDef graph fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-    classDef agent fill:#e0e7ff,stroke:#6366f1,color:#312e81
-    classDef guard fill:#fef3c7,stroke:#d97706,color:#78350f
-    class A,J,C,B,Q source
-    class G,R,X graph
-    class H,D,I,P,O,S agent
-    class V,N guard
-```
+![JourneyGraph AI architecture — ingestion, hybrid GraphRAG, parallel specialist agents, evidence validation and bounded retry](docs/images/journeygraph-architecture.svg)
 
 The four specialist branches synchronize before synthesis. Validation permits a bounded retry and abstains when evidence is insufficient.
 
