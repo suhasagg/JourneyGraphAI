@@ -177,44 +177,86 @@ examples/          Synthetic graph and normalized Adobe-style manifest
 
 This is a production-oriented reference implementation, not a certified enterprise deployment. A real Adobe tenant is not included; the adapter expects an explicitly mapped manifest, not arbitrary raw AJO exports. No live journey mutations, customer PII ingestion, conversion prediction, live event ingestion, native graph-database vector index, or durable agent checkpoints are implemented. The native LangGraph and Neo4j integrations require dependency installation and integration verification. The checked local test suite uses SQLite and the explicit serial workflow; CI installs full dependencies and exercises the native workflow. For large graphs, replace snapshot traversal with indexed, tenant-scoped query-time graph retrieval and persistent embeddings; avoid embedding entire inventories per query. See `docs/PRODUCTION.md` for launch gates.
 
-## Google Ads applicability — proposed reference design
+## Google Ads engineering — repository-specific visual design gallery
 
-![Google Ads journey intelligence: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+Journey dependency reasoning. The existing graph stores tenant-scoped journey, event, service, channel and consent metadata; it does not implement causal attribution. These ten diagrams describe independent conceptual proposals, not live Google integration, production deployment, measured results or affiliation.
 
-Trace aggregate journey dependencies; paths alone do not establish attribution or causality. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
+### 01. Cross-channel dependency graph
 
-## Google Ads engineering — detailed visual reference gallery
+![JourneyGraphAI: Cross-channel dependency graph](docs/graphics/google-ads/01-system-architecture.svg)
 
-Eight conceptual diagrams show proposed adaptations, not deployed Google integrations or measured results.
+**Concept and architecture.** Model shared journey metadata and dependencies, not cross-device user identity.
 
-### End-to-end reference architecture
+**How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Journey; Search campaign; YouTube touchpoint; Conversion goal; Email service; Consent policy.
 
-![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+### 02. Reverse blast-radius traversal
 
-### Typed advertising knowledge graph
+![JourneyGraphAI: Reverse blast-radius traversal](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**Concept and architecture.** Reverse reachability identifies affected definitions; actual conversion loss is not measured.
 
-### Bounded multi-agent reasoning
+**How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Failed event service; Journey A; Journey B; Shared dataset; Conversion action; Affected channel.
 
-![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+### 03. Journey specialist fan-out
 
-### Data ingestion and freshness
+![JourneyGraphAI: Journey specialist fan-out](docs/graphics/google-ads/03-agent-workflow.svg)
 
-![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+**Concept and architecture.** Specialists analyze independent evidence; the evaluator checks cited IDs and can retry once.
 
-### Security and human approval
+**How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Pinned graph; Path analysis; Shared audience analysis; Consent analysis; Evidence validation.
 
-![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+### 04. Touchpoint dependency sequence
 
-### GraphRAG evaluation and SLO plan
+![JourneyGraphAI: Touchpoint dependency sequence](docs/graphics/google-ads/04-data-pipeline.svg)
 
-![GraphRAG evaluation and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+**Concept and architecture.** Ordered conceptual event dependencies; no claim of observed person-level paths.
 
-### Advertising decision walkthrough
+**How to read it.** Read from left to right; preserve evidence and state across stages. Components: Ad click metadata; Landing event; Journey action; Conversion event; Aggregate report.
 
-![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+### 05. Consent completeness matrix
 
-### Google Cloud deployment blueprint
+![JourneyGraphAI: Consent completeness matrix](docs/graphics/google-ads/05-governance.svg)
 
-![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
+**Concept and architecture.** Missing policy metadata is a finding, not automatically a compliance violation.
+
+**How to read it.** Compare the individual criteria; cells are not numerical measurements. Components: Declared purpose; Policy reference; Channel permission; Dataset retention; Missing metadata; Review required.
+
+### 06. GA4 and Ads metadata mapping
+
+![JourneyGraphAI: GA4 and Ads metadata mapping](docs/graphics/google-ads/06-evaluation.svg)
+
+**Concept and architecture.** Map authorized metadata and event definitions; do not join individual identities across systems.
+
+**How to read it.** The upper row contains sources; the lower row represents mapping and analysis. Components: Google Ads campaign IDs; GA4 aggregate events; Approved CRM metadata; Explicit key mapping; Typed journey edges; Read-only analysis.
+
+### 07. Path evidence reconstruction
+
+![JourneyGraphAI: Path evidence reconstruction](docs/graphics/google-ads/07-use-case.svg)
+
+**Concept and architecture.** Preserve typed paths and source references; the model cannot invent attribution.
+
+**How to read it.** Read from left to right; preserve evidence and state across stages. Components: Question; Entity resolution; Bounded graph walk; Source references; Grounded answer.
+
+### 08. Shared segment semantics
+
+![JourneyGraphAI: Shared segment semantics](docs/graphics/google-ads/08-cloud-deployment.svg)
+
+**Concept and architecture.** Shared definition IDs do not establish audience membership overlap.
+
+**How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Shared segment definition; Journey A reference; Journey B reference; No membership claim.
+
+### 09. Journey failure scenario
+
+![JourneyGraphAI: Journey failure scenario](docs/graphics/google-ads/09-domain-controls.svg)
+
+**Concept and architecture.** Proposed read-only failure simulation highlights impacted definitions and uncertainty.
+
+**How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Broken landing event; Paid search journey; PMax journey; Event dependency; Conversion goal.
+
+### 10. Dependency validation plan
+
+![JourneyGraphAI: Dependency validation plan](docs/graphics/google-ads/10-domain-validation.svg)
+
+**Concept and architecture.** Evaluate graph traversal and provenance; no causal or attribution benchmark is claimed.
+
+**How to read it.** Read from left to right; preserve evidence and state across stages. Components: Typed edge fixture; Reverse reachability; Missing consent; Tenant isolation; Evidence replay.
