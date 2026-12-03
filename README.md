@@ -430,3 +430,83 @@ Independent proposed adaptations; no live Meta integration, official affiliation
 **Expected outputs, failure handling and validation:** No measured attribution, live integration or campaign activation claim.
 
 Official references: [Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [Meta developer docs](https://developers.facebook.com/docs/).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Dynamics 365 Customer Insights journey dependency reasoning.** Reuse tenant-scoped typed inventory, bounded forward/reverse traversal, specialist join and evidence validation. Map permitted Dataverse journey/segment/trigger metadata and UET conversion goal references without person-level attribution.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Trigger-based journey graph
+
+![JourneyGraphAI: Trigger-based journey graph](docs/graphics/microsoft-azure/01-trigger-based-journey-graph.svg)
+
+**Concept and step-by-step workflow:** Resolve journey and its trigger/segment metadata, traverse declared channel and conversion dependencies, attach source version and purpose. This is definition-level topology, not individual paths.
+
+**Diagram reading guide:** Journey definition → Trigger metadata; Journey definition → Segment reference; Trigger metadata → Channel step; Segment reference → Channel step; Channel step → Conversion goal. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend typed inventory with Customer Insights journey/trigger identifiers and permitted Microsoft Advertising UET goal associations through reviewed mapping.
+
+**Expected outputs, failure handling and validation:** Reject incompatible source IDs and cross-unit edges; no inferred causal attribution.
+
+### 02. Reverse dependency investigation
+
+![JourneyGraphAI: Reverse dependency investigation](docs/graphics/microsoft-azure/02-reverse-dependency-investigation.svg)
+
+**Concept and step-by-step workflow:** Given a missing trigger or degraded source, reverse-traverse explicit dependency edges, deduplicate journeys and record supporting paths. Compare telemetry only if available.
+
+**Diagram reading guide:** Dataverse event source → Trigger definition; Trigger definition → Journey A; Trigger definition → Journey B; Journey A → Affected definitions; Journey B → Affected definitions. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing reverse-reachability simulation; add Dataverse event-source and integration inventory metadata rather than infer dependency from entity ownership.
+
+**Expected outputs, failure handling and validation:** Unknown edges stay unknown; no predicted revenue or observed outage claim.
+
+### 03. Journey and consent specialist join
+
+![JourneyGraphAI: Journey and consent specialist join](docs/graphics/microsoft-azure/03-journey-and-consent-specialist-join.svg)
+
+**Concept and step-by-step workflow:** Run required specialists on same snapshot, join result-local citations, validate evidence and flag missing purpose or dependency records. Shared definitions are not actual audience overlap.
+
+**Diagram reading guide:** Pinned inventory → Path specialist; Pinned inventory → Shared segment specialist; Pinned inventory → Consent specialist; Path specialist → Evidence validator; Shared segment specialist → Evidence validator; Consent specialist → Evidence validator. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse native LangGraph fan-in and bounded retry; extend source resource types and consent metadata vocabulary.
+
+**Expected outputs, failure handling and validation:** Test late branch and stale source; insufficient evidence yields qualified answer or abstention.
+
+### 04. Dataverse business-unit mapping
+
+![JourneyGraphAI: Dataverse business-unit mapping](docs/graphics/microsoft-azure/04-dataverse-business-unit-mapping.svg)
+
+**Concept and step-by-step workflow:** Resolve approved environment/business-unit scope, fetch supported definitions, normalize IDs and validate source mapping before graph import.
+
+**Diagram reading guide:** Environment and unit → Authorized metadata; Authorized metadata → Normalize resource IDs; Normalize resource IDs → Validate typed edges; Validate typed edges → Atomic snapshot. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Add separate read-only Dataverse/Customer Insights adapter alongside Adobe integration, preserve storage-independent traversal.
+
+**Expected outputs, failure handling and validation:** Reject inaccessible resource and invalid mappings; no cross-unit user joins.
+
+### 05. Journey policy completeness graph
+
+![JourneyGraphAI: Journey policy completeness graph](docs/graphics/microsoft-azure/05-journey-policy-completeness-graph.svg)
+
+**Concept and step-by-step workflow:** Inspect declared metadata for each path; record missing purpose or policy references without asserting definitive platform noncompliance.
+
+**Diagram reading guide:** Journey → Purpose reference; Journey → Channel permission; Journey → Retention reference; Purpose reference → Review findings; Channel permission → Review findings; Retention reference → Review findings. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse consent completeness analysis; introduce source-versioned Customer Insights compliance references where permitted.
+
+**Expected outputs, failure handling and validation:** Missing metadata is review finding; no actual messages sent or journeys published.
+
+### 06. Journey graph validation
+
+![JourneyGraphAI: Journey graph validation](docs/graphics/microsoft-azure/06-journey-graph-validation.svg)
+
+**Concept and step-by-step workflow:** Create synthetic definition and dependency fixtures with known path counts and denied scope; verify retrieval and evidence replay across supported storage modes.
+
+**Diagram reading guide:** Typed fixture → Reverse paths; Typed fixture → Shared definitions; Typed fixture → Business-unit isolation; Reverse paths → Cited result; Shared definitions → Cited result; Business-unit isolation → Cited result. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend tests with mocked Dataverse definitions and UET goal metadata; validate adapters separately.
+
+**Expected outputs, failure handling and validation:** No measured attribution or actual Dynamics integration claimed.
+
+References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview).
