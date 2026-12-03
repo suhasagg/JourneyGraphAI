@@ -59,25 +59,117 @@ python -m journeygraph.cli normalize examples/adobe_manifest.json /tmp/normalize
 
 ```mermaid
 flowchart TD
-    A[AEP / AJO / CRM / Commerce exports] --> B[Normalized metadata manifest]
-    B --> C[Graph store: Neo4j or SQLite]
-    Q[Question] --> R[Supervisor and hybrid retrieval]
-    C --> R
-    R --> D[Dependency agent]
-    R --> I[Impact agent]
-    R --> P[Consent agent]
-    R --> O[Optimization agent]
-    D --> S[Synthesizer]
+    A["Adobe Experience Platform / CDP"] --> B["Ingestion and normalization"]
+    J["Adobe Journey Optimizer"] --> B
+    C["CRM / Commerce"] --> B
+    B --> G["Journey knowledge graph<br/>Neo4j / SQLite"]
+    G --> R["Hybrid GraphRAG<br/>Lexical / optional embeddings / multi-hop traversal"]
+    Q["Natural-language question"] --> R
+    R --> H["LangGraph supervisor"]
+    H --> D["Dependency agent"]
+    H --> I["Impact agent"]
+    H --> P["Consent agent"]
+    H --> O["Optimization agent"]
+    D --> S["Fan-in / evidence synthesis"]
     I --> S
     P --> S
     O --> S
-    S --> V{Evidence validator}
-    V -->|Valid| X[Grounded answer]
+    S --> V{"Evidence validator"}
+    V -->|Valid| X["Grounded answer / REST API / dashboard"]
     V -->|Retry once| R
-    V -->|Still insufficient| N[Abstain]
+    V -->|Still insufficient| N["Abstain"]
+    classDef source fill:#e2e8f0,stroke:#64748b,color:#172033
+    classDef graph fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef agent fill:#e0e7ff,stroke:#6366f1,color:#312e81
+    classDef guard fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,J,C,B,Q source
+    class G,R,X graph
+    class H,D,I,P,O,S agent
+    class V,N guard
 ```
 
+The four specialist branches synchronize before synthesis. Validation permits a bounded retry and abstains when evidence is insufficient.
+
 Graph relation convention: `(dependent)-[:DEPENDS_ON]->(dependency)`; `USES`, `REQUIRES`, `RUNS_ON` and `TRIGGERED_BY` also represent dependency edges. `TARGETS` and `NEXT` are informational and excluded from failure propagation. The impact algorithm uses reverse BFS and returns one shortest discovered path per affected journey. General retrieval traverses both directions and includes cross-links. Retrieval is limited to 120 nodes and approximately 500 evidence edges; reported truncation indicates an incomplete neighborhood. A maximum of 5 hops and 4 seed entities controls search breadth.
+
+## Customer journey knowledge graph
+
+The following view is a subset of the actual synthetic graph in [examples/demo.json](examples/demo.json). The full sample includes 15 entities and 20 relationships across nine entity types.
+
+```mermaid
+flowchart LR
+    CART["Abandoned cart recovery"] -->|TARGETS| VIP["High-value customers"]
+    CART -->|TRIGGERED_BY| EVENT["Commerce cart abandoned"]
+    CART -->|USES| EMAIL["Email channel"]
+    CART -->|RUNS_ON| AJO["Adobe Journey Optimizer"]
+    CART -->|USES| ACTION["Send personalized email"]
+    EVENT -->|RUNS_ON| COM["Commerce platform"]
+    EMAIL -->|DEPENDS_ON| SERVICE["Email delivery service"]
+    ACTION -->|DEPENDS_ON| SERVICE
+    WELCOME["Welcome onboarding"] -->|REQUIRES| CONSENT["Marketing consent"]
+    WELCOME -->|USES| EMAIL
+    WELCOME -->|TARGETS| VIP
+    LOYAL["Loyalty retention"] -->|REQUIRES| CONSENT
+    LOYAL -->|USES| PUSH["Mobile push"]
+    LOYAL -->|TARGETS| VIP
+    classDef journey fill:#e0e7ff,stroke:#6366f1,color:#312e81
+    classDef entity fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef channel fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef policy fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef service fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    class CART,WELCOME,LOYAL journey
+    class VIP,EVENT,AJO,COM,ACTION entity
+    class EMAIL,PUSH channel
+    class CONSENT policy
+    class SERVICE service
+```
+
+Cart recovery intentionally lacks an explicit consent dependency in the sample. The consent agent flags this as a metadata gap for review, not a proven violation.
+
+## Example: cross-platform failure-impact simulation
+
+**Question:** What happens if our email delivery service fails?
+
+| Potentially affected journeys | No dependency found | Consent metadata reviews |
+| :---: | :---: | :---: |
+| **2** | **1** | **1** |
+
+```mermaid
+flowchart TD
+    S["Email delivery service<br/>Hypothetical failure"]
+    E["Email channel"] -->|DEPENDS_ON| S
+    W["Welcome onboarding<br/>Potentially affected"] -->|USES| E
+    C["Abandoned cart recovery<br/>Potentially affected"] -->|USES| E
+    L["Loyalty retention<br/>No dependency found"] -->|USES| P["Mobile push"]
+    C -.-> M["Missing explicit consent dependency<br/>Review metadata"]
+    classDef affected fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef unaffected fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef warning fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef channel fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    class S,W,C affected
+    class L,P unaffected
+    class M warning
+    class E channel
+```
+
+**Evidence path:** Abandoned cart recovery → `USES` → Email channel → `DEPENDS_ON` → Email delivery service.
+
+This is read-only reverse dependency reachability over synthetic metadata, not a prediction of customer-level impact or a live service health check. The dashed consent-review annotation is an analytical finding, not a stored graph edge.
+
+## Capability matrix
+
+| Capability | Implementation |
+| --- | --- |
+| Journey GraphRAG | Hybrid seed retrieval and bounded multi-hop graph expansion |
+| Dependency intelligence | Upstream and downstream evidence paths |
+| Blast-radius analysis | Reverse dependency reachability |
+| Audience overlap | Shared segment definitions |
+| Consent intelligence | Missing consent metadata review |
+| Journey optimization | Structural risk findings |
+| What-if analysis | Read-only failure simulation |
+| Explainable AI | Source references and validated evidence IDs |
+| Agent orchestration | LangGraph fan-out/fan-in, bounded retry |
+| Enterprise dashboard | Interactive graph explorer and REST API |
 
 ## API contracts
 
